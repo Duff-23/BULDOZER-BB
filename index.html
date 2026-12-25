@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#202326"><meta name="description" content="Bulldozer Basketball — Force et Cohésion."><title>BULLDOZER BASKETBALL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="rail">
+    <a class="identity" href="#" data-route="home"><span><b>BULLDOZER</b><small>BASKETBALL CLUB</small></span></a>
+    <div class="rail-label">LE CLUB</div>
+    <nav class="main-nav">
+      <button class="nav-link selected" data-route="home">Vue générale</button>
+      <button class="nav-link" data-route="team">Effectif & staff</button>
+      <button class="nav-link" data-route="fixtures">Calendrier & résultats</button>
+      <button class="nav-link" data-route="ranking">Classement</button>
+      <button class="nav-link" data-route="news">Actualités</button>
+      <button class="nav-link" data-route="media">Médiathèque</button>
+      <button class="nav-link" data-route="club">Le club & contacts</button>
+      <button class="nav-link" data-route="admin">Administration</button>
+    </nav>
+    <div class="rail-bottom">
+      <div class="season-chip"><span class="live-dot"></span><span><b>SAISON 2026–27</b><small>En cours</small></span></div>
+      
+      <div class="rail-foot">FORCE <i>ET</i> COHÉSION</div>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header class="topbar">
+      <div class="brand-lockup"><img class="brand-logo" data-club-logo src="assets/bbb-logo.jpeg" alt="Logo officiel Bulldozer Basketball"><div><div class="eyebrow" id="eyebrow">BULLDOZER BASKETBALL <span>·</span> GABON</div><h1 id="pageHeading">Le collectif fait la force.</h1></div></div>
+      <div class="top-actions"><span class="status-pill"><i></i> CLUB OFFICIEL</span></div>
+    </header>
+
+    <section class="view visible" id="view-home">
+      <div class="hero">
+        <div class="hero-copy"><div class="hero-overline"><span class="line"></span> BIENVENUE DANS L'ARÈNE</div><h2>LA FORCE<br>DU <em>COLLECTIF.</em></h2><p>Discipline, engagement et cohésion. Découvrez toute l'actualité du Bulldozer Basketball Club.</p><div class="hero-buttons"><button class="button button-gold" data-route="team">Découvrir l'équipe <span>↗</span></button><button class="button button-ghost" data-route="fixtures">Voir le calendrier</button><button class="button button-ghost" data-route="club">Infos du club</button></div></div>
+        
+        <div class="hero-index">01 <span>/</span> 06</div>
+      </div>
+      <div class="metrics" id="publicMetrics">
+        <article class="metric"><span class="metric-label">JOUEURS</span><b id="metricPlayers">00</b><small>Un seul collectif</small></article>
+        <article class="metric"><span class="metric-label">MATCHS JOUÉS</span><b id="metricPlayed">00</b><small>Cette saison</small></article>
+        <article class="metric"><span class="metric-label">VICTOIRES</span><b id="metricWins">00</b><small>La détermination paie</small></article>
+        <article class="metric"><span class="metric-label">POSITION</span><b id="metricRank">—</b><small>Au championnat</small></article>
+      </div>
+      <div class="section-head"><div><div class="eyebrow orange">LE CLUB EN MOUVEMENT</div><h2>À la une.</h2></div><button class="text-action" data-route="news">Toutes les actualités <span>↗</span></button></div>
+      <div class="feature-grid"><div class="feature-main" id="featuredNews"><div class="feature-placeholder"><span>BULLDOZER</span><b>Force et Cohésion</b><small>Les nouvelles du club arrivent ici.</small></div></div>
+        <div class="feature-side">
+          <article class="next-game"><div class="card-topline"><span>PROCHAIN MATCH</span><span class="tiny-dot"></span></div><div class="match-vs"><div class="team-emblem">BB</div><b>VS</b><div class="opponent-emblem">?</div></div><div class="match-names"><b>BULLDOZER</b><b id="nextOpponent">À confirmer</b></div><div class="next-meta" id="nextMeta">Calendrier en préparation</div><button class="text-action" data-route="fixtures">Tout le calendrier ↗</button></article>
+          <article class="rank-mini"><div><span class="eyebrow">CHAMPIONNAT</span><h3>Le classement.</h3><p id="rankSummary">Suivez la position du club.</p></div><b id="rankPosition">—</b></article>
+        </div>
+      </div>
+      <div class="section-head"><div><div class="eyebrow orange">LES VISAGES DU CLUB</div><h2>Le roster.</h2></div><button class="text-action" data-route="team">Voir tout l'effectif ↗</button></div>
+      <div class="roster-strip" id="homeRoster"></div>
+    </section>
+
+    <section class="view" id="view-team"><div class="page-intro"><div class="eyebrow orange">LES HOMMES & LES FEMMES DU CLUB</div><h2>Un collectif.<br><em>Une identité.</em></h2><p>Découvrez les joueurs, leurs profils et leurs performances individuelles.</p></div><div class="filters"><input id="teamSearch" placeholder="Rechercher un joueur…"><select id="teamRole"><option value="all">Tout le collectif</option><option value="player">Joueurs</option><option value="staff">Staff</option></select></div><div class="roster-grid" id="rosterGrid"></div><div class="empty-state" id="teamEmpty">Les profils officiels seront publiés ici.</div></section>
+
+    <section class="view" id="view-fixtures"><div class="page-intro"><div class="eyebrow orange">LE RENDEZ-VOUS DU TERRAIN</div><h2>Calendrier &<br><em>résultats.</em></h2><p>Retrouvez les prochaines rencontres et les résultats de la saison.</p></div><div class="segmented"><button class="active" data-fixture="all">Tous</button><button data-fixture="upcoming">À venir</button><button data-fixture="played">Résultats</button></div><div class="fixture-list" id="fixtureList"></div></section>
+
+    <section class="view" id="view-ranking"><div class="page-intro"><div class="eyebrow orange">OBJECTIF : LE SOMMET</div><h2>La course<br><em>au titre.</em></h2><p>Le classement du championnat et la position de Bulldozer Basketball.</p></div><div class="ranking-tools"><label for="rankingCompetition">Championnat / tournoi</label><select id="rankingCompetition" aria-label="Choisir un championnat ou tournoi"></select><button class="button button-outline" id="editRankingBtn" type="button">Gérer les classements</button></div><div class="ranking-summary"><div><span class="eyebrow">POSITION BULLDOZER BASKETBALL</span><b id="bigRank">—</b><small id="rankDetail">Classement à renseigner</small></div><div class="rank-record"><span><b id="rankW">0</b>Victoires</span><span><b id="rankL">0</b>Défaites</span><span><b id="rankPts">0</b>Points</span></div></div><div class="table-wrap"><table><thead><tr><th>POS.</th><th>ÉQUIPE</th><th>MJ</th><th>V</th><th>D</th><th>PTS</th></tr></thead><tbody id="rankingRows"></tbody></table></div></section>
+
+    <section class="view" id="view-news"><div class="page-intro"><div class="eyebrow orange">COMMUNICATION OFFICIELLE</div><h2>Dans les<br><em>vestiaires.</em></h2><p>Les annonces, les temps forts et les nouvelles du club.</p></div><div class="news-list" id="newsList"></div><div class="empty-state" id="newsEmpty">Les prochaines actualités seront publiées ici.</div></section>
+
+    <section class="view" id="view-media"><div class="page-intro"><div class="eyebrow orange">LE CLUB EN IMAGES</div><h2>Instants<br><em>Bulldozer.</em></h2><p>Matchs, entraînements, déplacements et coulisses du collectif.</p></div><div class="segmented"><button class="active" data-media="all">Tout</button><button data-media="image">Photos</button><button data-media="video">Vidéos</button></div><div class="gallery-grid" id="galleryGrid"></div><div class="empty-state" id="galleryEmpty">La galerie du club sera bientôt enrichie.</div></section>
+
+
+    <section class="view" id="view-club"><div class="page-intro"><div class="eyebrow orange">IDENTITÉ & INFORMATIONS OFFICIELLES</div><h2>Le club.<br><em>Nos coordonnées.</em></h2><p>Retrouvez les informations institutionnelles et les contacts officiels du Bulldozer Basketball Club.</p></div><div class="club-profile"><div><span class="eyebrow orange">BULLDOZER BASKETBALL</span><h3>Force et Cohésion.</h3><p>Un collectif uni par la discipline, l'engagement et la passion du basketball.</p></div></div><div class="contact-grid" id="clubContacts"></div><div class="club-note">Pour toute demande officielle, partenariat, invitation ou information sportive, contactez directement les responsables du club.</div></section>
+
+    <section class="view" id="view-admin">
+      <div class="admin-welcome"><div><div class="eyebrow orange">ESPACE PRIVÉ · ADMINISTRATEUR</div><h2>Bonjour,<br><em>commandant.</em></h2><p>Voici le centre de pilotage de votre club.</p></div><button class="button button-dark" id="logout">Déconnexion ↗</button></div>
+      <div class="admin-kpis"><article><span>JOUEURS</span><b id="aPlayers">0</b><small>Effectif actif</small></article><article><span>MATCHS</span><b id="aMatches">0</b><small>Au calendrier</small></article><article><span>ACTUALITÉS</span><b id="aNews">0</b><small>Publications</small></article><article><span>MÉDIAS</span><b id="aMedia">0</b><small>Dans la galerie</small></article></div>
+      <div class="admin-section-head"><div><div class="eyebrow orange">GESTION DU CLUB</div><h3>Centre de commande.</h3></div></div>
+      <div class="admin-modules">
+        <button class="module-card" data-action="player"><b>Ajouter un joueur</b><small>Profil, photo, statistiques</small><i>↗</i></button>
+        <button class="module-card" data-action="staff"><b>Ajouter au staff</b><small>Encadrement & fonctions</small><i>↗</i></button>
+        <button class="module-card" data-action="match"><b>Programmer un match</b><small>Adversaire, date, score</small><i>↗</i></button>
+        <button class="module-card" data-action="news"><b>Publier une actualité</b><small>Annonce & communication</small><i>↗</i></button>
+        <button class="module-card" data-action="contacts"><b>Coordonnées du club</b><small>Contacts, adresse, réseaux sociaux</small><i>↗</i></button><button class="module-card" data-action="clubLogo"><b>Modifier le logo du club</b><small>Importer un nouveau logo officiel</small><i>↗</i></button><button class="module-card" data-action="ranking"><b>Gérer le classement</b><small>Position & tableau championnat</small><i>↗</i></button>
+        <button class="module-card" data-action="cleanup"><b>Supprimer des données</b><small>Effacer des éléments ou réinitialiser une rubrique</small><i>↗</i></button>
+        <label class="module-card upload-module"><b>Importer des médias</b><small>Photos et vidéos depuis la galerie</small><input id="mediaUpload" type="file" accept="image/*,video/*" multiple><i>↗</i></label>
+      </div>
+      <div class="admin-section-head"><div><div class="eyebrow orange">RÉSULTATS SAISIS MANUELLEMENT</div><h3>Gestion des rencontres.</h3><p>Programmez les matchs puis renseignez les scores et statistiques après chaque rencontre.</p></div></div>
+      <div class="admin-section-head"><div><div class="eyebrow orange">VUE D'ENSEMBLE</div><h3>Dernières activités.</h3></div></div><div class="admin-activity" id="adminActivity"></div>
+    </section>
+    <footer><span>© 2026 BULLDOZER BASKETBALL</span><b>FORCE <i>ET</i> COHÉSION</b></footer>
+  </main>
+</div>
+
+<nav class="mobile-bar"><button class="active" data-route="home"><span data-nav-icon="home"></span><small>Accueil</small></button><button data-route="team"><span data-nav-icon="team"></span><small>Équipe</small></button><button data-route="fixtures"><span data-nav-icon="ball"></span><small>Matchs</small></button><button data-route="ranking"><span data-nav-icon="trophy"></span><small>Classement</small></button><button data-route="club"><span data-nav-icon="club"></span><small>Club</small></button><button data-route="admin"><span data-nav-icon="admin"></span><small>Admin</small></button></nav>
+
+<div class="modal" id="loginModal"><div class="modal-card login-card"><button class="modal-close" data-close="loginModal">×</button><div class="eyebrow orange">ACCÈS SÉCURISÉ</div><h2>Administration<br><em>Bulldozer.</em></h2><p>Connexion réservée à l'administrateur unique.</p><form id="loginForm"><label>Adresse e-mail<input type="email" id="loginEmail" autocomplete="username" required></label><label>Mot de passe<input type="password" id="loginPassword" required placeholder="Votre mot de passe"></label><div class="login-error" id="loginError"></div><button class="button button-gold full">Accéder au tableau de bord <span>↗</span></button></form></div></div>
+
+<div class="modal" id="editorModal"><div class="modal-card editor-card"><button class="modal-close" data-close="editorModal">×</button><div class="eyebrow orange">MISE À JOUR DU CLUB</div><h2 id="editorTitle">Nouvel élément</h2><form id="editorForm" class="editor-form"></form></div></div>
+<div class="modal" id="playerModal"><div class="modal-card player-card"><button class="modal-close" data-close="playerModal">×</button><div id="playerDetail"></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
